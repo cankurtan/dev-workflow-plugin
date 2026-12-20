@@ -1,0 +1,25 @@
+name: Commit Lint
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  verify-commit-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Conventional Commits & issue links
+        # Adjust the script path below if dev-workflow is mounted elsewhere.
+        run: |
+          python3 .agents/plugins/dev-workflow/skills/github-issue-workflow/scripts/gh_issues.py \
+            verify-commit-range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"

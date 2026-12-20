@@ -1,0 +1,11 @@
+{
+  "name": "dev-workflow",
+  "displayName": "Dev Workflow",
+  "version": "0.1.0",
+  "description": "Portable GitHub issue-first workflow, 5-phase development process, commit-link verification, and coverage-first architecture guardrails.",
+  "suggestedPrompts": [
+    "Draft a structured 5-phase GitHub issue for this task",
+    "Validate my commit message and prepare a structured closing comment",
+    "Run the coverage-first refactoring checklist before editing this module"
+  ]
+}
