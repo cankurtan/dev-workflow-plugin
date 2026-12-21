@@ -28,4 +28,5 @@ jobs:
         run: bash -n templates/scripts/bootstrap-repo.sh
 
       - name: Smoke test commit verifier
-        run: python3 skills/github-issue-workflow/scripts/gh_issues.py verify-commit-msg "feat(core): add feature (Refs #1)"
+        run: |
+          python3 skills/github-issue-workflow/scripts/gh_issues.py verify-commit-msg "feat(core): add feature (Refs #1)"
