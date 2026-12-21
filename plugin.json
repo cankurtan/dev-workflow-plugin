@@ -3,6 +3,9 @@
   "displayName": "Dev Workflow",
   "version": "0.1.0",
   "description": "Portable GitHub issue-first workflow, 5-phase development process, commit-link verification, and coverage-first architecture guardrails.",
+  "author": "cankurtan",
+  "homepage": "https://github.com/cankurtan/dev-workflow-plugin",
+  "repository": "https://github.com/cankurtan/dev-workflow-plugin",
   "suggestedPrompts": [
     "Draft a structured 5-phase GitHub issue for this task",
     "Validate my commit message and prepare a structured closing comment",

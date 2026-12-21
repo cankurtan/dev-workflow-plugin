@@ -86,8 +86,8 @@ class TestReadDotenvToken(unittest.TestCase):
     def test_export_prefix_and_gh_token_single_quoted(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             env_file = Path(tmp) / ".env"
-            env_file.write_text("export GH_TOKEN='ghp_xyz789'\n", encoding="utf-8")
-            self.assertEqual(gh_issues._read_dotenv_token(env_file), ("ghp_xyz789", ".env:GH_TOKEN"))
+            env_file.write_text("export GH_TOKEN='fake_gh_token_789'\n", encoding="utf-8")
+            self.assertEqual(gh_issues._read_dotenv_token(env_file), ("fake_gh_token_789", ".env:GH_TOKEN"))
 
     def test_ignores_empty_token(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

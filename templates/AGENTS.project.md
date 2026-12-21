@@ -23,7 +23,7 @@ Document allowed internal dependency direction and any module size limits:
 
 ## 4. Domain Invariants
 List non-negotiable invariants for this codebase:
-- `<e.g. Point-in-time causality / zero data leakage>`
+- `<e.g. Data integrity / idempotency / zero leakage>`
 - `<e.g. API backward compatibility / null handling>`
 - `<e.g. Security / tenant isolation>`
 
