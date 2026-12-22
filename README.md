@@ -13,7 +13,7 @@ Because the repository root is a valid Antigravity plugin, you can either **moun
 ## What's Included
 
 - **`plugin.json`** — Antigravity plugin manifest (`name: "dev-workflow"`).
-- **`rules/AGENTS.md`** — Always-on generic workflow rules (issue-first, offline-default GitHub usage, 5-phase development steps, coverage-first refactoring, commit-linking convention, credential safety, and host-repo override precedence).
+- **`rules/AGENTS.md`** — Always-on generic workflow rules (issue-first, direct GitHub issue lifecycle, 5-phase development steps, coverage-first refactoring, commit-linking convention, credential safety, and host-repo override precedence).
 - **`skills/github-issue-workflow/`**
   - `SKILL.md` — End-to-end issue lifecycle runbook (path-agnostic).
   - `resources/issue_template.md` — Generic 5-phase issue template.
@@ -109,10 +109,10 @@ python3 .agents/plugins/dev-workflow/skills/github-issue-workflow/scripts/gh_iss
   verify-commit-range "origin/main..HEAD"
 ```
 
-## GitHub Authentication & Offline-Default Rule
+## GitHub Authentication & Direct Issue Lifecycle
 
-- **Offline by default:** During routine coding, agents run only offline checks (`verify-commit-msg`), link commits with `(Refs #<id>)` / `(Closes #<id>)`, and output a ready-to-paste closing comment in their final response.
-- **When online GitHub operations are explicitly requested**, `gh_issues.py` resolves credentials in this order:
+- **Direct GitHub lifecycle:** Agents create, comment on, and close issues directly on GitHub via `gh_issues.py` (`create --idempotent`, `comment`, `close`), while keeping `verify-commit-msg` / `verify-commit-range` local/offline. Only fall back to ready-to-paste drafts/comments if credentials or network access are unavailable.
+- For online GitHub operations, `gh_issues.py` resolves credentials in this order:
   1. `GITHUB_TOKEN` or `GH_TOKEN` environment variable
   2. Local gitignored `.env` at the repository root
   3. `gh auth token` (if the GitHub CLI is installed and authenticated)

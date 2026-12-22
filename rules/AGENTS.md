@@ -4,12 +4,13 @@ These shared rules apply across projects that enable or mount the `dev-workflow`
 
 ## 1. Issue-First Policy
 - Every feature, bugfix, refactor, or roadmap item **must** have an open GitHub issue before code changes begin.
-- If no issue exists for the requested work, draft one using the `github-issue-workflow` skill before writing implementation code.
+- If no issue exists for the requested work, create one **directly on GitHub** using the `github-issue-workflow` skill (`gh_issues.py create --idempotent`) before writing implementation code.
 
-## 2. Offline-Default GitHub Workflow
+## 2. Direct GitHub Issue Workflow
 - Activate the `github-issue-workflow` skill before creating issues, starting work, verifying commit messages, commenting on issues, or closing completed issues.
-- **Offline by default:** During routine coding, do **not** run online `gh_issues.py` API subcommands (`auth-check`, `list`, `view`, `create`, `bulk-create`, `comment`, `close`). Run offline `verify-commit-msg` locally, link commits with `(Refs #<id>)` or `(Closes #<id>)`, and include a ready-to-paste structured closing comment in the final response.
-- Only run online `gh_issues.py` API commands when the user explicitly asks you to interact with GitHub Issues.
+- **Direct GitHub lifecycle:** Use `gh_issues.py` online subcommands (`auth-check`, `list`, `view`, `create`, `bulk-create`, `comment`, `close`) directly against GitHub so issues are created, updated, and closed on GitHub rather than only drafted locally.
+- Keep `verify-commit-msg` / `verify-commit-range` local/offline, and link commits with `(Refs #<id>)` or `(Closes #<id>)`.
+- Only fall back to outputting ready-to-paste issue drafts or closing comments if GitHub credentials are missing or network access is unavailable.
 
 ## 3. Coverage-First Refactoring & Architecture Guardrails
 - Activate the `coverage-first-guardrails` skill before refactoring, splitting modules, adding subsystems, or modifying architectural boundaries.
@@ -22,7 +23,7 @@ Every task should complete all five phases in order:
 2. **Implementation**: Make minimal, cohesive, modular changes adhering to the host repository's architecture rules.
 3. **Testing & Quantitative Validation**: Run the host repository's lint, typecheck, test, coverage, and guardrail commands defined in the host repository's `AGENTS.md`.
 4. **Documentation & Repository Hygiene**: Update relevant docs when behavior or interfaces change. Never stage or commit `.env`, secrets, local databases, or generated runtime artifacts.
-5. **Commit Linking, Structured Comment & Issue Closure**: Validate commit messages offline, provide (or post when requested) a structured closing comment with exact verification commands and observed results, and close the issue only after all acceptance criteria pass.
+5. **Commit Linking, Structured Comment & Issue Closure**: Validate commit messages locally/offline, post a structured closing comment directly on GitHub with exact verification commands and observed results, and close the issue only after all acceptance criteria pass.
 
 ## 5. Commit Linking Convention
 - Progress commits: `<type>(<scope>): <summary> (Refs #<id>)`

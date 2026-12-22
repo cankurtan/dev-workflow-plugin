@@ -1,6 +1,6 @@
 # Project Rules — <Project Name>
 
-This repository uses the shared `dev-workflow` plugin (issue-first policy, offline-default GitHub workflow, 5-phase development steps, coverage-first refactoring, and commit linking). The sections below define **project-specific** rules and override generic plugin defaults where applicable.
+This repository uses the shared `dev-workflow` plugin (issue-first policy, direct GitHub issue workflow, 5-phase development steps, coverage-first refactoring, and commit linking). The sections below define **project-specific** rules and override generic plugin defaults where applicable.
 
 ## 1. Project Overview
 - **Repository:** `<owner/repo>`

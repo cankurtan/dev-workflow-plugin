@@ -12,7 +12,7 @@ description: >-
 Follow the host repository's root `AGENTS.md` and any referenced architecture docs or ADRs whenever designing, refactoring, or extending a codebase.
 
 ## 1. Before Starting Any Change
-1. Confirm there is an open GitHub issue (respecting the **Offline-Default Rule** — do not run online `gh_issues.py` API calls during routine coding).
+1. Confirm there is an open GitHub issue (create one directly on GitHub via the `github-issue-workflow` skill if none exists).
 2. Read the host repository's `AGENTS.md`, architecture rules, and relevant ADRs to identify:
    - Required lint, typecheck, test, coverage, and build commands.
    - Layer dependency rules and any module size or complexity ratchets.

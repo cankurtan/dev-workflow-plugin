@@ -14,14 +14,15 @@ Use `scripts/gh_issues.py` **located alongside this `SKILL.md`** (i.e. `<skill-d
 Never print, log, or commit `GITHUB_TOKEN`, `GH_TOKEN`, or `.env`.
 
 > [!IMPORTANT]
-> **Offline-Default Rule (No Unrequested Network Calls During Routine Coding):**
-> Do **not** run online `gh_issues.py` API subcommands (`auth-check`, `list`, `view`, `create`, `bulk-create`, `comment`, `close`) during routine implementation unless the user explicitly requests GitHub API operations.
-> - During normal issue work, run only offline `verify-commit-msg` (or `verify-commit-range`), link commits via `(Refs #<id>)` / `(Closes #<id>)`, and output a ready-to-paste closing comment in your final response.
-> - Only execute online `gh_issues.py` commands when explicitly asked. The script automatically detects `owner/repo` from `git remote get-url origin` (or accepts `--repo owner/repo`).
+> **Direct GitHub Issue Workflow (Online Issue-First):**
+> Create, comment on, and close GitHub issues **directly on GitHub** using `gh_issues.py` (`create --idempotent`, `comment`, `close`, `list`, `view`).
+> - Keep commit message verification (`verify-commit-msg`, `verify-commit-range`) local/offline.
+> - Online API subcommands (`auth-check`, `list`, `view`, `create`, `bulk-create`, `comment`, `close`) require network access to `api.github.com` (run outside a restricted sandbox if needed). The script automatically detects `owner/repo` from `git remote get-url origin` (or accepts `--repo owner/repo`).
+> - Only fall back to outputting ready-to-paste issue drafts or closing comments when GitHub credentials are missing or network access is unavailable/declined.
 
-## 1. Authentication Pre-Check (When Online Operations Are Requested)
+## 1. Authentication Pre-Check
 
-Verify credentials before any online GitHub operation:
+Verify credentials before creating or updating issues on GitHub:
 
 ```bash
 python3 "<skill-dir>/scripts/gh_issues.py" auth-check
@@ -55,7 +56,7 @@ python3 "<skill-dir>/scripts/gh_issues.py" bulk-create --file /path/to/manifest.
 
 ## 3. Starting Work on an Issue
 
-1. Review the issue scope and acceptance criteria (only call `gh_issues.py view <id>` when explicitly asked to inspect GitHub online).
+1. Review the issue scope and acceptance criteria (`gh_issues.py view <id>` when an issue number is given).
 2. Read the host repository's root `AGENTS.md` to confirm stack-specific verification commands, architecture boundaries, and domain invariants.
 3. Optionally create a branch referencing the issue (e.g. `feat/issue-<id>-short-slug`).
 4. Measure baseline test coverage first if refactoring (see the `coverage-first-guardrails` skill).
@@ -68,7 +69,7 @@ Do not skip phases:
 2. **Implementation**: Make modular, cohesive changes adhering to the host repository's architecture rules.
 3. **Testing & Quantitative Validation**: Run the host repository's lint, typecheck, test, coverage, and guardrail commands listed in its `AGENTS.md` and confirm everything passes after the final edit. Record any quantitative metrics relevant to the task.
 4. **Documentation & Repository Hygiene**: Update relevant docs when interfaces, schemas, or workflows change. Run `git status -sb` and verify `.env`, secrets, local DBs, or generated runtime artifacts are never staged.
-5. **Commit Linking, Structured Comment & Closure**: Verify commit messages offline, prepare a structured closing comment, and close only when every acceptance criterion passes.
+5. **Commit Linking, Structured Comment & Closure**: Verify commit messages locally/offline, post a structured closing comment directly on GitHub, and close the issue only when every acceptance criterion passes.
 
 ## 5. Commit Linking & Verification
 
@@ -97,11 +98,12 @@ Both `verify-commit-msg` and `verify-commit-range` work offline without any GitH
 
 Never close an issue with failing tests or unverified acceptance criteria. Always prepare a closing comment from [closing_comment_template.md](./resources/closing_comment_template.md) containing exact observed test counts/results, modified files, linked commit SHAs, and known caveats.
 
-- Under the **Offline-Default Rule**, include the prepared closing comment in your final response (linking the commit with `Closes #<id>`) rather than calling `gh_issues.py close` during routine coding.
-- Only run `gh_issues.py close` when the user explicitly requests online GitHub closure:
+- Post the structured closing comment and close the issue **directly on GitHub** via `gh_issues.py close` once all acceptance criteria pass:
 
 ```bash
 python3 "<skill-dir>/scripts/gh_issues.py" close <id> \
   --comment-file /path/to/closing_comment.md \
   --reason completed
 ```
+
+- Only fall back to printing the ready-to-paste closing comment in your final response if credentials are missing or network access is unavailable.
